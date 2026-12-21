@@ -1,0 +1,35 @@
+{
+  "name": "@quoted-studio/sdk",
+  "version": "0.1.0",
+  "description": "Typed, fetch-based client for the Quoted service booking API",
+  "homepage": "https://quoted.studio/developers",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/smashah/quoted-typescript.git"
+  },
+  "files": [
+    "src",
+    "openapi.json",
+    "README.md",
+    "AGENTS.md"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "main": "./src/index.js",
+  "types": "./src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "import": "./src/index.js"
+    },
+    "./openapi.json": "./openapi.json"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "generate:client": "pnpm dlx openapi-typescript@7.10.1 openapi.json -o src/schema.d.ts && bun scripts/client.ts"
+  }
+}
