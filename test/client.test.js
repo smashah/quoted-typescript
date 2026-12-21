@@ -31,7 +31,7 @@ test("every published operation is callable with the documented request path and
             id
           );
           assert.equal(init.method, method.toUpperCase(), id);
-          assert.equal(init.redirect, "error");
+          assert.equal(init.redirect, "manual");
           if (
             operation.security?.some(
               (rule) =>
@@ -130,4 +130,18 @@ test("sends the confirmed body once and threads the event cursor", async () => {
     "next"
   );
   assert.equal(calls, 2);
+});
+
+test("does not forward credentials on a redirect", async () => {
+  let calls = 0;
+  const client = createQuoted({
+    token: "test",
+    fetch: async (_, init) => {
+      calls++;
+      assert.equal(init.redirect, "manual");
+      return Response.redirect("https://example.org/", 307);
+    },
+  });
+  await assert.rejects(client.replayEvents(), /redirects are not allowed/);
+  assert.equal(calls, 1);
 });

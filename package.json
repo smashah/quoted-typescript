@@ -1,6 +1,6 @@
 {
   "name": "@quoted-studio/sdk",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Typed, fetch-based client for the Quoted service booking API",
   "homepage": "https://quoted.studio/developers",
   "repository": {

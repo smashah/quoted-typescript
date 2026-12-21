@@ -131,10 +131,16 @@ export function createQuoted({
             headers,
             body: payload,
             signal,
-            redirect: "error",
+            redirect: "manual",
             credentials: "omit",
             cache: "no-store",
           });
+          if (
+            response.type === "opaqueredirect" ||
+            (response.status >= 300 && response.status < 400)
+          ) {
+            throw new TypeError("Quoted API redirects are not allowed.");
+          }
           return read(response);
         },
       ])

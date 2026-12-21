@@ -6,7 +6,7 @@ export interface QuotedOptions {
   token?: string | (() => string | Promise<string>);
   /** Absolute API base, including /v1. */
   baseUrl?: string;
-  fetch?: typeof globalThis.fetch;
+  fetch?: (url: URL, init: RequestInit) => Promise<Response>;
 }
 
 type Field<Key extends string, T, Required extends boolean> = [

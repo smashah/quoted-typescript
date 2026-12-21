@@ -7,10 +7,10 @@ Use a service template to put a maintenance request, quote comparison or work or
 Install the pinned GitHub release using npm.
 
 ```sh
-npm install https://github.com/smashah/quoted-typescript/releases/download/v0.1.0/quoted-studio-sdk-0.1.0.tgz
+npm install https://github.com/smashah/quoted-typescript/releases/download/v0.1.1/quoted-studio-sdk-0.1.1.tgz
 ```
 
-You can also [download the archive from Quoted](https://quoted.studio/sdk/quoted-studio-sdk-0.1.0.tgz) and run `npm install ./quoted-studio-sdk-0.1.0.tgz`.
+You can also [download the archive from Quoted](https://quoted.studio/sdk/quoted-studio-sdk-0.1.1.tgz) and run `npm install ./quoted-studio-sdk-0.1.1.tgz`.
 
 ## Read before writing
 
